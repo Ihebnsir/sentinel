@@ -74,6 +74,8 @@ abstract final class AppSize {
   static const double tap = 48; // cible tactile minimale
   static const double iconHero = 48; // grande icône en tête d'écran
   static const double archHero = 72; // arche de la présentation
+  static const double scoreArchWidth = 220; // arche du score
+  static const double scoreArchHeight = 300;
   static const double illustration = 120; // dessin d'un état vide
   static const double line = 1; // séparateur fin
   static const double progress = 2; // barre de chargement fine

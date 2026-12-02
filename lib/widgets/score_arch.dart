@@ -4,6 +4,15 @@ import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import 'ui.dart';
 
+/// Couleurs de l'arche pour un score : partie remplie, partie vide
+/// (teinte opaque) et texte posé sur chacune.
+typedef ScoreArchColors = ({
+  Color fill,
+  Color empty,
+  Color onFill,
+  Color onEmpty,
+});
+
 /// L'arche du score : elle se remplit de bas en haut selon le score (0 à 100).
 class ScoreArch extends StatelessWidget {
   const ScoreArch({super.key, required this.score}) : message = null;
@@ -14,8 +23,8 @@ class ScoreArch extends StatelessWidget {
   final int score;
   final String? message;
 
-  static const _width = 220.0;
-  static const _height = 300.0;
+  // Espace sous le chiffre, en bas de l'arche.
+  static const _bottom = AppSpace.xl + AppSpace.xs;
 
   /// Couleur selon le niveau de sécurité.
   static Color colorFor(AppColors c, int score) {
@@ -24,21 +33,35 @@ class ScoreArch extends StatelessWidget {
     return c.rommen;
   }
 
+  /// Couleurs pour [score]. Le texte prend [onFill] sur la partie
+  /// remplie et [onEmpty] sur la partie vide (contraste AA testé).
+  static ScoreArchColors colorsFor(AppColors c, int score) {
+    final fill = colorFor(c, score);
+    return (
+      fill: fill,
+      empty: Color.alphaBlend(fill.withValues(alpha: 0.12), c.chaux),
+      onFill: c.textOn(fill),
+      onEmpty: c.encre,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final message = this.message;
     if (message != null) {
+      final c = context.colors;
       // liveRegion : TalkBack annonce « Analyse en cours » sans toucher.
       return Semantics(
         liveRegion: true,
         child: _frame(
-          background: context.colors.bleu.withValues(alpha: 0.12),
+          background: colorsFor(c, 100).empty,
           children: [
             Positioned(
-              bottom: 28,
+              bottom: _bottom,
               child: Text(
                 message,
-                style: TextStyle(color: context.colors.secondaire),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: AppText.corps, color: c.encre),
               ),
             ),
           ],
@@ -46,11 +69,6 @@ class ScoreArch extends StatelessWidget {
       );
     }
 
-    final color = colorFor(context.colors, score);
-
-    // TweenAnimationBuilder anime une valeur de 0 jusqu'au score.
-    // La fonction builder est rappelée à chaque image de l'animation
-    // avec la valeur actuelle (value).
     // Une seule phrase pour TalkBack, avec le score final et non le
     // chiffre animé : « Score de sécurité : 80 sur 100 ».
     return Semantics(
@@ -67,60 +85,50 @@ class ScoreArch extends StatelessWidget {
           opacity: t,
           child: Transform.scale(scale: 0.96 + 0.04 * t, child: child),
         ),
-        child: _fill(context, color),
+        child: _fill(context, colorsFor(context.colors, score)),
       ),
     );
   }
 
   /// Partie remplie et chiffre, animés de 0 jusqu'au score.
-  Widget _fill(BuildContext context, Color color) {
+  Widget _fill(BuildContext context, ScoreArchColors colors) {
     return TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: score.toDouble()),
-        duration: AppMotion.of(context, AppMotion.score),
-        curve: AppMotion.entree,
-        builder: (context, value, _) {
-          // Le chiffre est sur la partie remplie à partir de 45 : texte le
-          // plus lisible sur cette couleur (contraste WCAG).
-          final onFill = value >= 45;
-          final textColor = onFill
-              ? context.colors.textOn(color)
-              : context.colors.encre;
-
-          return _frame(
-            background: color.withValues(alpha: 0.12),
-            children: [
-              // Partie remplie : sa hauteur suit la valeur animée.
-              FractionallySizedBox(
-                heightFactor: value / 100,
-                widthFactor: 1,
-                child: Container(color: color),
-              ),
-              // Le chiffre et « sur 100 », placés en bas.
-              Positioned(
-                bottom: 28,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '${value.round()}',
-                      style: TextStyle(
-                        fontSize: AppText.score,
-                        fontWeight: FontWeight.w300,
-                        color: textColor,
-                      ),
-                    ),
-                    Text(
-                      context.l10n.commonOutOf100,
-                      style: TextStyle(
-                        color: textColor.withValues(alpha: 0.8),
-                      ),
-                    ),
+      tween: Tween(begin: 0, end: score.toDouble()),
+      duration: AppMotion.of(context, AppMotion.score),
+      curve: AppMotion.entree,
+      builder: (context, value, _) {
+        final level = value / 100;
+        return _frame(
+          background: colors.empty,
+          children: [
+            // Partie remplie : sa hauteur suit la valeur animée.
+            FractionallySizedBox(
+              heightFactor: level,
+              widthFactor: 1,
+              child: ColoredBox(color: colors.fill),
+            ),
+            // Le texte change de couleur exactement à la ligne de
+            // remplissage : lisible quel que soit le score.
+            Positioned.fill(
+              child: ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) => LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [
+                    colors.onFill,
+                    colors.onFill,
+                    colors.onEmpty,
+                    colors.onEmpty,
                   ],
-                ),
+                  stops: [0, level, level, 1],
+                ).createShader(bounds),
+                child: _ScoreLabel(value: value.round()),
               ),
-            ],
-          );
-        },
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -129,14 +137,55 @@ class ScoreArch extends StatelessWidget {
     // ClipRRect découpe le haut en demi-cercle (rayon = moitié de la largeur).
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(_width / 2),
+        top: Radius.circular(AppSize.scoreArchWidth / 2),
       ),
       child: Container(
-        width: _width,
-        height: _height,
+        width: AppSize.scoreArchWidth,
+        height: AppSize.scoreArchHeight,
         color: background,
         // Stack empile les widgets les uns sur les autres.
         child: Stack(alignment: Alignment.bottomCenter, children: children),
+      ),
+    );
+  }
+}
+
+/// Le chiffre et « sur 100 », en bas de l'arche. Peints par le
+/// ShaderMask (la couleur du texte ici ne compte pas).
+class _ScoreLabel extends StatelessWidget {
+  const _ScoreLabel({required this.value});
+
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.colors.encre;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpace.lg,
+        AppSpace.lg,
+        AppSpace.lg,
+        ScoreArch._bottom,
+      ),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '$value',
+              style: TextStyle(
+                fontSize: AppText.score,
+                fontWeight: FontWeight.w300,
+                color: color,
+              ),
+            ),
+            Text(
+              context.l10n.commonOutOf100,
+              style: TextStyle(fontSize: AppText.corps, color: color),
+            ),
+          ],
+        ),
       ),
     );
   }

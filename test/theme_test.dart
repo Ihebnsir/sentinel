@@ -7,7 +7,6 @@ import 'package:sentinel/screens/settings_screen.dart';
 import 'package:sentinel/services/theme_store.dart';
 import 'package:sentinel/theme/app_colors.dart';
 import 'package:sentinel/theme/app_theme.dart';
-import 'package:sentinel/widgets/score_arch.dart';
 
 import 'support/l10n.dart';
 
@@ -176,50 +175,7 @@ void main() {
     });
   });
 
-  group('arche du score : chiffre lisible sur la partie remplie', () {
-    Future<Color?> chiffre(
-      WidgetTester tester,
-      ThemeData theme,
-      int score,
-    ) async {
-      await tester.pumpWidget(
-        testApp(
-          theme: theme,
-          home: Scaffold(body: ScoreArch(score: score)),
-        ),
-      );
-      await tester.pumpAndSettle();
-      return tester.widget<Text>(find.text('$score')).style?.color;
-    }
-
-    testWidgets('sombre : bleu nuit sur bleu et ocre', (tester) async {
-      expect(
-        await chiffre(tester, AppTheme.dark, 80),
-        AppColors.dark.surCouleur,
-      );
-      expect(
-        await chiffre(tester, AppTheme.dark, 60),
-        AppColors.dark.surCouleur,
-      );
-    });
-
-    testWidgets('clair : blanc sur bleu et sur ocre', (tester) async {
-      expect(
-        await chiffre(tester, AppTheme.light, 80),
-        AppColors.light.surCouleur,
-      );
-      expect(
-        await chiffre(tester, AppTheme.light, 60),
-        AppColors.light.surCouleur,
-      );
-    });
-
-    testWidgets('score bas : chiffre sur le fond, couleur du texte', (
-      tester,
-    ) async {
-      expect(await chiffre(tester, AppTheme.dark, 20), AppColors.dark.encre);
-    });
-  });
+  // Arche du score : voir test/score_arch_test.dart.
 
   group('choix du thème', () {
     late Directory dir;
