@@ -56,7 +56,10 @@ class ScoreArch extends StatelessWidget {
         child: _frame(
           background: colorsFor(c, 100).empty,
           children: [
+            // left/right : un long message passe à la ligne, sans être rogné.
             Positioned(
+              left: AppSpace.lg,
+              right: AppSpace.lg,
               bottom: _bottom,
               child: Text(
                 message,
@@ -169,22 +172,27 @@ class _ScoreLabel extends StatelessWidget {
       ),
       child: Align(
         alignment: Alignment.bottomCenter,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '$value',
-              style: TextStyle(
-                fontSize: AppText.score,
-                fontWeight: FontWeight.w300,
-                color: color,
+        // Police agrandie : le bloc rapetisse pour tenir dans l'arche,
+        // au lieu d'être rogné (« 100 » à 200 % compris).
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '$value',
+                style: TextStyle(
+                  fontSize: AppText.score,
+                  fontWeight: FontWeight.w300,
+                  color: color,
+                ),
               ),
-            ),
-            Text(
-              context.l10n.commonOutOf100,
-              style: TextStyle(fontSize: AppText.corps, color: color),
-            ),
-          ],
+              Text(
+                context.l10n.commonOutOf100,
+                style: TextStyle(fontSize: AppText.corps, color: color),
+              ),
+            ],
+          ),
         ),
       ),
     );

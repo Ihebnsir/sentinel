@@ -55,4 +55,52 @@ void main() {
       );
     },
   );
+
+  group('police agrandie à 200 %', () {
+    for (final score in [100, 30, 8]) {
+      testWidgets('« $score » et « sur 100 » tiennent dans l\'arche', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          testApp(
+            home: MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+              child: Scaffold(
+                body: Center(child: ScoreArch(score: score)),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final arche = tester.getRect(find.byType(ScoreArch));
+        for (final texte in ['$score', fr.commonOutOf100]) {
+          final r = tester.getRect(find.text(texte));
+          expect(r.left, greaterThanOrEqualTo(arche.left), reason: texte);
+          expect(r.right, lessThanOrEqualTo(arche.right), reason: texte);
+          expect(r.top, greaterThanOrEqualTo(arche.top), reason: texte);
+          expect(r.bottom, lessThanOrEqualTo(arche.bottom), reason: texte);
+        }
+      });
+    }
+
+    testWidgets('arche vide : le message passe à la ligne sans déborder', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        testApp(
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: Scaffold(
+              body: Center(child: ScoreArch.empty(message: fr.homeAnalyzing)),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final arche = tester.getRect(find.byType(ScoreArch));
+      final r = tester.getRect(find.text(fr.homeAnalyzing));
+      expect(r.left, greaterThanOrEqualTo(arche.left));
+      expect(r.right, lessThanOrEqualTo(arche.right));
+    });
+  });
 }
