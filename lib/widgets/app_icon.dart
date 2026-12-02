@@ -38,6 +38,10 @@ class AppIcon extends StatelessWidget {
               icon,
               width: size,
               height: size,
+              // Décodée à la taille affichée, pas en pleine résolution :
+              // moins de mémoire et de travail pour une longue liste.
+              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                  .round(),
               fit: BoxFit.cover,
               gaplessPlayback: true,
               // Décorative : le nom de l'app est toujours écrit à côté.

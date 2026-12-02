@@ -172,17 +172,48 @@ class _AppsScreenState extends State<AppsScreen> with WidgetsBindingObserver {
         color: context.colors.bleu,
         onRefresh: _scan,
         // AlwaysScrollable : on peut tirer même si la liste est courte.
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpace.page, vertical: AppSpace.xl),
-          children: [
-            const _PageTitle(),
-            const _SensitiveAccessEntry(),
-            ..._results(),
-          ],
-        ),
+        child: _list(),
       ),
     );
+  }
+
+  /// Liste construite à la demande : seules les lignes à l'écran sont
+  /// créées (souvent 150 à 300 apps avec celles du système).
+  Widget _list() {
+    final visible = _visibleApps();
+    final header = [
+      const _PageTitle(),
+      const _SensitiveAccessEntry(),
+      ..._results(visible),
+    ];
+    return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.page, vertical: AppSpace.xl),
+      itemCount: header.length + visible.length,
+      itemBuilder: (context, index) {
+        if (index < header.length) return header[index];
+        // Une ligne par app, avec un séparateur fin entre deux lignes.
+        final i = index - header.length;
+        final scanned = visible[i];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (i > 0) const AppDivider(),
+            _AppTile(scanned: scanned, onTap: () => _openDetail(scanned)),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Apps de la liste (celles du système seulement sur demande) ; vide si
+  /// l'analyse a échoué ou n'est pas disponible.
+  List<_ScannedApp> _visibleApps() {
+    final apps = _apps;
+    if (_failed || apps == null) return const [];
+    return _showSystemApps
+        ? apps
+        : apps.where((s) => !s.app.isSystemApp).toList();
   }
 
   /// Page simple, sans défilement : titre puis contenu.
@@ -214,8 +245,9 @@ class _AppsScreenState extends State<AppsScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// Le contenu sous le titre, selon le résultat de l'analyse.
-  List<Widget> _results() {
+  /// Le haut de la liste, selon le résultat de l'analyse (les lignes des
+  /// apps [visible] sont construites à la demande par _list).
+  List<Widget> _results(List<_ScannedApp> visible) {
     final l = context.l10n;
     final apps = _apps;
     if (_failed) {
@@ -225,9 +257,6 @@ class _AppsScreenState extends State<AppsScreen> with WidgetsBindingObserver {
       return [InfoMessage(l.appsAndroidOnly)];
     }
 
-    final visible = _showSystemApps
-        ? apps
-        : apps.where((s) => !s.app.isSystemApp).toList();
     // Toujours affichés, même cachés parmi les apps système.
     final spyware = apps.where((s) => s.report.spywareSuspected).toList();
 
@@ -257,15 +286,6 @@ class _AppsScreenState extends State<AppsScreen> with WidgetsBindingObserver {
         ),
       ),
       const SizedBox(height: AppSpace.sm),
-      // Une ligne par app, avec un séparateur fin entre deux lignes.
-      for (var i = 0; i < visible.length; i++) ...[
-        if (i > 0)
-          const AppDivider(),
-        _AppTile(
-          scanned: visible[i],
-          onTap: () => _openDetail(visible[i]),
-        ),
-      ],
     ];
   }
 }

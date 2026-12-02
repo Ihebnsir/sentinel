@@ -36,18 +36,37 @@ class _MainShellState extends State<MainShell> {
   // Lien (ou texte qui en contient un) partagé depuis les autres apps.
   final _share = ShareService();
 
+  // Onglets déjà ouverts. Les autres ne sont construits qu'à leur
+  // première visite (démarrage plus léger), puis gardés en mémoire.
+  // Liens toujours construit : il écoute les liens partagés dès le
+  // lancement.
+  late final _visited = {widget.initialIndex, _linksIndex};
+
   // Les pages, dans le même ordre que les onglets. Recréées à chaque
   // affichage (léger) : le Coffre doit savoir s'il est visible.
   List<Widget> get _pages => [
-        const HomeScreen(),
-        const AppsScreen(),
-        LinksScreen(
-          sharedText: _share.received,
-          sharedImage: _share.receivedImage,
-        ),
-        widget.vaultBuilder?.call(_selectedIndex == _vaultIndex) ??
-            VaultScreen(visible: _selectedIndex == _vaultIndex),
-      ];
+    _ifVisited(0, () => const HomeScreen()),
+    _ifVisited(1, () => const AppsScreen()),
+    LinksScreen(sharedText: _share.received, sharedImage: _share.receivedImage),
+    _ifVisited(
+      _vaultIndex,
+      () =>
+          widget.vaultBuilder?.call(_selectedIndex == _vaultIndex) ??
+          VaultScreen(visible: _selectedIndex == _vaultIndex),
+    ),
+  ];
+
+  /// La page [index] si elle a déjà été ouverte, sinon une place vide.
+  Widget _ifVisited(int index, Widget Function() page) =>
+      _visited.contains(index) ? page() : const SizedBox.shrink();
+
+  /// Affiche l'onglet [index] (et le garde construit ensuite).
+  void _select(int index) {
+    setState(() {
+      _selectedIndex = index;
+      _visited.add(index);
+    });
+  }
 
   @override
   void initState() {
@@ -68,14 +87,12 @@ class _MainShellState extends State<MainShell> {
   }
 
   // Un texte ou une image arrive : on affiche l'onglet Liens qui va le vérifier.
-  void _showLinks() {
-    setState(() => _selectedIndex = _linksIndex);
-  }
+  void _showLinks() => _select(_linksIndex);
 
   // Tuile du pare-feu : écran du pare-feu par-dessus l'accueil, une seule
   // fois (les écrans ouverts avant sont refermés).
   void _showFirewall() {
-    setState(() => _selectedIndex = 0);
+    _select(0);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       Navigator.of(context)
@@ -103,10 +120,8 @@ class _MainShellState extends State<MainShell> {
         ),
         child: NavigationBar(
           selectedIndex: _selectedIndex,
-          // setState : on change l'index et Flutter redessine l'écran.
-          onDestinationSelected: (index) {
-            setState(() => _selectedIndex = index);
-          },
+          // _select : change l'index et Flutter redessine l'écran.
+          onDestinationSelected: _select,
           destinations: [
             NavigationDestination(
               icon: const ArchIcon(),
