@@ -418,8 +418,8 @@ class _AppTile extends StatelessWidget {
       titleMaxLines: 1,
       subtitle: report.level == RiskLevel.systeme
           ? l.appsSystemApp
+          // Raison complète, jamais coupée : c'est l'information clé.
           : report.mainReason(l) ?? l.appsNoWorry,
-      subtitleMaxLines: 2,
       trailing: RiskLevelText(level: report.level),
       onTap: onTap,
     );
