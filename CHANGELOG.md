@@ -13,9 +13,16 @@ Corrections vues sur un vrai téléphone.
 ### Modifié
 - Accueil : le mot « Bonjour » est retiré (français, arabe, anglais) ; le titre remonte en haut de l'écran, l'engrenage des réglages reste à droite, aligné sur le titre.
 - Le conseil final d'un QR code suit le type de menace : installation d'appli (.apk, boutique alternative), lien de messagerie (code demandé), contact ou numéro suspect, cryptomonnaie. « Ne saisissez aucun code ni mot de passe » reste réservé aux liens web.
+- Résultat d'un QR code : le verdict (Dangereux, Suspect, Aucun problème connu, ou niveau du Wi-Fi), le conseil et le bouton s'affichent en premier, comme dans l'onglet Liens ; le contenu brut et les détails lus viennent ensuite.
+- Applications : la raison du risque s'affiche en entier, sans « … ».
+- Fluidité : la liste des applications ne construit que les lignes visibles, les icônes sont décodées à la taille affichée, et les onglets Accueil, Applications et Coffre ne sont construits qu'à leur première ouverture (Liens reste prêt dès le lancement pour les liens partagés).
 
 ### Corrigé
 - « Absent des listes de sites dangereux » n'est plus affiché comme une raison de danger (icône rouge) : il disparaît quand le verdict est Dangereux ou Suspect, et s'affiche sinon comme une information neutre (icône info, gris) : « Ce domaine n'est pas dans les listes de sites dangereux connus (cela ne garantit pas qu'il est sûr). »
+- Arabe : les boutons alignés à gauche ou à droite suivent maintenant le sens de lecture (coffre verrouillé : « Ouvrir » et « Mot de passe oublié » n'étaient plus du bon côté ; clé de récupération, générateur, détail et rapport d'une app, listes de blocage).
+- Arche du score : le chiffre et « sur 100 » restent lisibles pour tous les scores, en clair comme en sombre (contraste AA vérifié de 0 à 100). Avant, un score entre 10 et 44 était à cheval sur le rouge et peu lisible.
+- Police agrandie (200 %) : le chiffre du score n'est plus rogné dans l'arche (« 100 » compris).
+- TalkBack : les titres des écrans et les intertitres sont annoncés comme titres (navigation de titre en titre), sur tous les écrans.
 
 ## [1.2.0] - 2026-11-23
 
