@@ -117,12 +117,15 @@ class _PasswordHealthScreenState extends State<PasswordHealthScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
       children: [
-        Text(
-          l.vaultHealthTitle,
-          style: TextStyle(
-            fontSize: AppText.titreSecondaire,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            l.vaultHealthTitle,
+            style: TextStyle(
+              fontSize: AppText.titreSecondaire,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.sm),
@@ -263,12 +266,15 @@ class _Section extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: AppText.section,
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.encre,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: AppText.section,
+                      fontWeight: FontWeight.w600,
+                      color: context.colors.encre,
+                    ),
                   ),
                 ),
               ),

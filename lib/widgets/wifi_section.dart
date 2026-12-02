@@ -117,12 +117,15 @@ class _WifiDetails extends StatelessWidget {
           label: report.level.label(l),
         ),
         const SizedBox(height: AppSpace.sm),
-        Text(
-          report.title,
-          style: TextStyle(
-            fontSize: AppText.titreSecondaire,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            report.title,
+            style: TextStyle(
+              fontSize: AppText.titreSecondaire,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.md),
@@ -146,12 +149,15 @@ class _WifiDetails extends StatelessWidget {
         ],
         if (report.advice.isNotEmpty) ...[
           const SizedBox(height: AppSpace.xl),
-          Text(
-            l.wifiOurAdvice,
-            style: TextStyle(
-              fontSize: AppText.section,
-              fontWeight: FontWeight.w600,
-              color: context.colors.encre,
+          Semantics(
+            header: true,
+            child: Text(
+              l.wifiOurAdvice,
+              style: TextStyle(
+                fontSize: AppText.section,
+                fontWeight: FontWeight.w600,
+                color: context.colors.encre,
+              ),
             ),
           ),
           const SizedBox(height: AppSpace.sm),

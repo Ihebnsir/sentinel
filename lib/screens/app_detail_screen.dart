@@ -161,12 +161,15 @@ class AppDetailScreen extends StatelessWidget {
                     child: AppIcon(app: app, size: AppSize.appIconLarge),
                   ),
                   const SizedBox(height: AppSpace.lg),
-                  Text(
-                    app.label,
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      app.label,
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpace.xs),
@@ -266,12 +269,15 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.xxl, bottom: AppSpace.xs),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: AppText.section,
-          fontWeight: FontWeight.w600,
-          color: context.colors.encre,
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: AppText.section,
+            fontWeight: FontWeight.w600,
+            color: context.colors.encre,
+          ),
         ),
       ),
     );

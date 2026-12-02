@@ -229,14 +229,17 @@ class _VaultItemScreenState extends State<VaultItemScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
                 children: [
-                  Text(
-                    widget.item == null
-                        ? (_isPassword ? l.vaultNewPassword : l.vaultNewNote)
-                        : widget.type.label(l),
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      widget.item == null
+                          ? (_isPassword ? l.vaultNewPassword : l.vaultNewNote)
+                          : widget.type.label(l),
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpace.xl),

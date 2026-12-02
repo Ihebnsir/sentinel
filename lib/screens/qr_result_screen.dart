@@ -139,12 +139,15 @@ class _QrResultScreenState extends State<QrResultScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xxl),
           children: [
-            Text(
-              l.qrResultTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.qrResultTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.xs),

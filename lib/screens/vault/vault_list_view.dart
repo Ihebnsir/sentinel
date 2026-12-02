@@ -352,12 +352,15 @@ class _TypeChooser extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              context.l10n.vaultAdd,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                context.l10n.vaultAdd,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),
@@ -427,12 +430,15 @@ class _DocumentSourceChooser extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              l.vaultNewDocument,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.vaultNewDocument,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.xs),

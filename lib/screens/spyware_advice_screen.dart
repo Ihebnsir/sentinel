@@ -58,12 +58,15 @@ class SpywareAdviceScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
                 children: [
-                  Text(
-                    l.spywareTitle,
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l.spywareTitle,
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpace.xl),
@@ -107,12 +110,15 @@ class SpywareAdviceScreen extends StatelessWidget {
                   _Paragraph(l.spywareParagraph3),
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpace.xl, bottom: AppSpace.xs),
-                    child: Text(
-                      l.spywareGetHelp,
-                      style: TextStyle(
-                        fontSize: AppText.section,
-                        fontWeight: FontWeight.w600,
-                        color: context.colors.encre,
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        l.spywareGetHelp,
+                        style: TextStyle(
+                          fontSize: AppText.section,
+                          fontWeight: FontWeight.w600,
+                          color: context.colors.encre,
+                        ),
                       ),
                     ),
                   ),

@@ -57,12 +57,15 @@ class _WeeklyReportScreenState extends State<WeeklyReportScreen> {
   Widget _body(BuildContext context) {
     final l = context.l10n;
     final report = _report;
-    final title = Text(
-      l.weeklyTitle,
-      style: TextStyle(
-        fontSize: AppText.titreSecondaire,
-        fontWeight: FontWeight.w600,
-        color: context.colors.encre,
+    final title = Semantics(
+      header: true,
+      child: Text(
+        l.weeklyTitle,
+        style: TextStyle(
+          fontSize: AppText.titreSecondaire,
+          fontWeight: FontWeight.w600,
+          color: context.colors.encre,
+        ),
       ),
     );
     if (_loading) {
@@ -268,12 +271,15 @@ class _Section extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: AppSpace.xl, bottom: AppSpace.xs),
-          child: Text(
-            title,
-            style: TextStyle(
-              fontSize: AppText.intitule,
-              fontWeight: FontWeight.w600,
-              color: context.colors.encre,
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: AppText.intitule,
+                fontWeight: FontWeight.w600,
+                color: context.colors.encre,
+              ),
             ),
           ),
         ),

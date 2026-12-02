@@ -88,12 +88,15 @@ class _RecoverViewState extends State<RecoverView> {
     return ListView(
       padding: const EdgeInsets.only(top: AppSpace.lg, bottom: AppSpace.xl),
       children: [
-        Text(
-          l.vaultForgotTitle,
-          style: TextStyle(
-            fontSize: AppText.accroche,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            l.vaultForgotTitle,
+            style: TextStyle(
+              fontSize: AppText.accroche,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.sm),

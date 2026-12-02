@@ -134,12 +134,15 @@ class _AppReportScreenState extends State<AppReportScreen> {
                   const SizedBox(width: AppSpace.lg),
                 ],
                 Expanded(
-                  child: Text(
-                    report.appLabel,
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      report.appLabel,
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                 ),

@@ -31,12 +31,15 @@ class _ConsentSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              l.breachConsentTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.breachConsentTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),

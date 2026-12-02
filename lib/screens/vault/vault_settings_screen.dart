@@ -58,12 +58,15 @@ AppBar _appBar(BuildContext context) => AppBar(
   surfaceTintColor: Colors.transparent,
 );
 
-Widget _title(BuildContext context, String text) => Text(
-  text,
-  style: TextStyle(
-    fontSize: AppText.titreSecondaire,
-    fontWeight: FontWeight.w600,
-    color: context.colors.encre,
+Widget _title(BuildContext context, String text) => Semantics(
+  header: true,
+  child: Text(
+    text,
+    style: TextStyle(
+      fontSize: AppText.titreSecondaire,
+      fontWeight: FontWeight.w600,
+      color: context.colors.encre,
+    ),
   ),
 );
 

@@ -44,13 +44,16 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpace.xl),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: AppText.accroche,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.encre,
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: AppText.accroche,
+                    fontWeight: FontWeight.w600,
+                    color: context.colors.encre,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.md),

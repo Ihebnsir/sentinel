@@ -99,12 +99,15 @@ class _AppAnalysisScreenState extends State<AppAnalysisScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
           children: [
-            Text(
-              l.analysisSectionTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.analysisSectionTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),
@@ -205,12 +208,15 @@ class _AnalysisSheetState extends State<_AnalysisSheet> {
                 AppIcon(app: widget.app, size: AppSize.appIconSmall),
                 const SizedBox(width: AppSpace.md),
                 Expanded(
-                  child: Text(
-                    l.analysisSheetTitle(name),
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l.analysisSheetTitle(name),
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                 ),

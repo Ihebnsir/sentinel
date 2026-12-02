@@ -132,12 +132,15 @@ class _PageContent extends StatelessWidget {
           child: ArchIcon(filled: true, size: AppSize.archHero, color: context.colors.bleu),
         ),
         const SizedBox(height: AppSpace.xxl),
-        Text(
-          page.title,
-          style: TextStyle(
-            fontSize: AppText.titreSecondaire,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            page.title,
+            style: TextStyle(
+              fontSize: AppText.titreSecondaire,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.xl),

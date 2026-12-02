@@ -184,12 +184,15 @@ class SettingsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
           children: [
-            Text(
-              l.settingsTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.settingsTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.xl),

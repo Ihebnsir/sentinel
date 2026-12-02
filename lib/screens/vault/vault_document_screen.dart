@@ -328,12 +328,15 @@ class _VaultDocumentScreenState extends State<VaultDocumentScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
                 children: [
-                  Text(
-                    item == null ? l.vaultNewDocument : l.vaultTypeDocument,
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.encre,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      item == null ? l.vaultNewDocument : l.vaultTypeDocument,
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.encre,
+                      ),
                     ),
                   ),
                   if (_bytes case final bytes?) ...[

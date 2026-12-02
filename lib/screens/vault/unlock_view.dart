@@ -147,12 +147,15 @@ class _UnlockViewState extends State<UnlockView> {
           child: SidiBouIllustration(SidiBouMotif.porte, size: AppSize.archHero),
         ),
         const SizedBox(height: AppSpace.lg),
-        Text(
-          l.vaultLockedTitle,
-          style: TextStyle(
-            fontSize: AppText.accroche,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            l.vaultLockedTitle,
+            style: TextStyle(
+              fontSize: AppText.accroche,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.sm),

@@ -47,12 +47,15 @@ class TextPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xxl),
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             if (intro != null) ...[
@@ -63,12 +66,15 @@ class TextPage extends StatelessWidget {
               const SizedBox(height: AppSpace.xl),
               const AppDivider(),
               const SizedBox(height: AppSpace.xl),
-              Text(
-                section.title,
-                style: TextStyle(
-                  fontSize: AppText.section,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.encre,
+              Semantics(
+                header: true,
+                child: Text(
+                  section.title,
+                  style: TextStyle(
+                    fontSize: AppText.section,
+                    fontWeight: FontWeight.w600,
+                    color: context.colors.encre,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.md),

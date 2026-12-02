@@ -252,12 +252,15 @@ class _FirewallScreenState extends State<FirewallScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
           children: [
-            Text(
-              l.firewallTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.firewallTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),
@@ -320,12 +323,15 @@ class _FirewallScreenState extends State<FirewallScreen> {
               ),
               const AppDivider(),
               const SizedBox(height: AppSpace.xl),
-              Text(
-                l.firewallSinceActivation,
-                style: TextStyle(
-                  fontSize: AppText.section,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.encre,
+              Semantics(
+                header: true,
+                child: Text(
+                  l.firewallSinceActivation,
+                  style: TextStyle(
+                    fontSize: AppText.section,
+                    fontWeight: FontWeight.w600,
+                    color: context.colors.encre,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.xs),
@@ -455,12 +461,15 @@ class _ExplanationSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l.firewallTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.firewallTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),
@@ -510,12 +519,15 @@ class _UpdateConsentSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l.firewallUpdateTitle,
-              style: TextStyle(
-                fontSize: AppText.titreSecondaire,
-                fontWeight: FontWeight.w600,
-                color: context.colors.encre,
+            Semantics(
+              header: true,
+              child: Text(
+                l.firewallUpdateTitle,
+                style: TextStyle(
+                  fontSize: AppText.titreSecondaire,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.encre,
+                ),
               ),
             ),
             const SizedBox(height: AppSpace.md),

@@ -71,12 +71,15 @@ class _RecoveryKeyViewState extends State<RecoveryKeyView> {
           ),
         ),
         const SizedBox(height: AppSpace.lg),
-        Text(
-          l.vaultYourRecoveryKey,
-          style: TextStyle(
-            fontSize: AppText.accroche,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            l.vaultYourRecoveryKey,
+            style: TextStyle(
+              fontSize: AppText.accroche,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.sm),
@@ -200,12 +203,15 @@ class _RecoveryKeyOfferViewState extends State<RecoveryKeyOfferView> {
           ),
         ),
         const SizedBox(height: AppSpace.lg),
-        Text(
-          l.vaultKeyOfferTitle,
-          style: TextStyle(
-            fontSize: AppText.accroche,
-            fontWeight: FontWeight.w600,
-            color: context.colors.encre,
+        Semantics(
+          header: true,
+          child: Text(
+            l.vaultKeyOfferTitle,
+            style: TextStyle(
+              fontSize: AppText.accroche,
+              fontWeight: FontWeight.w600,
+              color: context.colors.encre,
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.sm),

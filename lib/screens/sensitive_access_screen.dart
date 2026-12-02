@@ -121,12 +121,15 @@ class _SensitiveAccessScreenState extends State<SensitiveAccessScreen>
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(AppSpace.page, AppSpace.sm, AppSpace.page, AppSpace.xl),
             children: [
-              Text(
-                l.accessEntryTitle,
-                style: TextStyle(
-                  fontSize: AppText.titre,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.encre,
+              Semantics(
+                header: true,
+                child: Text(
+                  l.accessEntryTitle,
+                  style: TextStyle(
+                    fontSize: AppText.titre,
+                    fontWeight: FontWeight.w600,
+                    color: context.colors.encre,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.lg),
@@ -162,12 +165,15 @@ class _SensitiveAccessScreenState extends State<SensitiveAccessScreen>
   /// Explication avant toute demande d'autorisation.
   List<Widget> _intro(AppLocalizations l) {
     return [
-      Text(
-        l.accessIntroTitle,
-        style: TextStyle(
-          fontSize: AppText.section,
-          fontWeight: FontWeight.w600,
-          color: context.colors.encre,
+      Semantics(
+        header: true,
+        child: Text(
+          l.accessIntroTitle,
+          style: TextStyle(
+            fontSize: AppText.section,
+            fontWeight: FontWeight.w600,
+            color: context.colors.encre,
+          ),
         ),
       ),
       const SizedBox(height: AppSpace.md),
@@ -241,12 +247,15 @@ class _SensitiveAccessScreenState extends State<SensitiveAccessScreen>
       if (title != null)
         Padding(
           padding: const EdgeInsets.only(top: AppSpace.lg, bottom: AppSpace.xs),
-          child: Text(
-            title,
-            style: TextStyle(
-              fontSize: AppText.section,
-              fontWeight: FontWeight.w600,
-              color: context.colors.encre,
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: AppText.section,
+                fontWeight: FontWeight.w600,
+                color: context.colors.encre,
+              ),
             ),
           ),
         ),
@@ -421,12 +430,15 @@ class SensitiveAccessDetailScreen extends StatelessWidget {
                     child: AppIcon.bytes(app.icon, size: AppSize.appIconLarge),
                   ),
                   const SizedBox(height: AppSpace.lg),
-                  Text(
-                    app.label,
-                    style: TextStyle(
-                      fontSize: AppText.titreSecondaire,
-                      fontWeight: FontWeight.w600,
-                      color: c.encre,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      app.label,
+                      style: TextStyle(
+                        fontSize: AppText.titreSecondaire,
+                        fontWeight: FontWeight.w600,
+                        color: c.encre,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpace.xs),
@@ -459,12 +471,15 @@ class SensitiveAccessDetailScreen extends StatelessWidget {
                   ],
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpace.xl, bottom: AppSpace.xs),
-                    child: Text(
-                      l.accessDetailMoments,
-                      style: TextStyle(
-                        fontSize: AppText.section,
-                        fontWeight: FontWeight.w600,
-                        color: c.encre,
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        l.accessDetailMoments,
+                        style: TextStyle(
+                          fontSize: AppText.section,
+                          fontWeight: FontWeight.w600,
+                          color: c.encre,
+                        ),
                       ),
                     ),
                   ),
