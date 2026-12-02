@@ -157,7 +157,7 @@ class AppDetailScreen extends StatelessWidget {
                   // Align : sinon la ListView étire l'icône sur toute la
                   // largeur, et l'image agrandie devient floue.
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: AppIcon(app: app, size: AppSize.appIconLarge),
                   ),
                   const SizedBox(height: AppSpace.lg),

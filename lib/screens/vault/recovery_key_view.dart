@@ -119,7 +119,7 @@ class _RecoveryKeyViewState extends State<RecoveryKeyView> {
         ),
         const AppDivider(),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: _copy,
             icon: const Icon(Icons.copy, size: AppSize.iconSmall),
@@ -142,7 +142,7 @@ class _RecoveryKeyViewState extends State<RecoveryKeyView> {
         ),
         const SizedBox(height: AppSpace.lg),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: FilledButton(
             onPressed: _confirmed ? widget.onDone : null,
             child: Text(l.vaultKeyNoted),

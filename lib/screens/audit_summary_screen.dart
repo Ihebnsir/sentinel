@@ -27,7 +27,7 @@ class AuditSummaryScreen extends StatelessWidget {
       title: l.settingsAudit,
       sections: auditSections(l),
       footer: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TextButton(
           style: inlineButtonStyle(context),
           onPressed: () => AppsScannerService().openWebPage(auditReportUrl),

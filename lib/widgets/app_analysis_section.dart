@@ -68,7 +68,7 @@ class AppAnalysisSection extends StatelessWidget {
             ),
           ),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               style: inlineButtonStyle(context, danger: true),
               onPressed: onStop,
@@ -82,7 +82,7 @@ class AppAnalysisSection extends StatelessWidget {
           ),
           if (firewallActive)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 style: inlineButtonStyle(context),
                 onPressed: onChoose,

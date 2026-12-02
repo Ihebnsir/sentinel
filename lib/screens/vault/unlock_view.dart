@@ -211,7 +211,7 @@ class _UnlockViewState extends State<UnlockView> {
           const Padding(padding: EdgeInsets.only(top: AppSpace.lg), child: LoadingBar()),
         const SizedBox(height: AppSpace.lg),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: FilledButton(
             onPressed:
                 !_opening && waitSeconds == 0 && _password.text.isNotEmpty
@@ -225,7 +225,7 @@ class _UnlockViewState extends State<UnlockView> {
           const SizedBox(height: AppSpace.sm),
           const AppDivider(),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               onPressed: _opening ? null : widget.onForgotPassword,
               child: Text(l.vaultForgotPassword),

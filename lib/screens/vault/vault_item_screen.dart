@@ -425,7 +425,7 @@ class _GeneratorPanel extends StatelessWidget {
         ),
         _divider,
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
             onPressed: onRegenerate,
             child: Text(l.generatorNewPassword),

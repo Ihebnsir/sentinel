@@ -192,7 +192,7 @@ class _AppReportScreenState extends State<AppReportScreen> {
             const SizedBox(height: AppSpace.xl),
             if (app != null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   style: inlineButtonStyle(context),
                   onPressed: _openDetail,
@@ -200,7 +200,7 @@ class _AppReportScreenState extends State<AppReportScreen> {
                 ),
               ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 style: inlineButtonStyle(context, danger: true),
                 onPressed: _delete,

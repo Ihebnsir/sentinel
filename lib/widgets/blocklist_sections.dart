@@ -180,7 +180,7 @@ class AutoUpdateSection extends StatelessWidget {
         const SizedBox(height: AppSpace.sm),
         Text(l.blocklistUpdateNote, style: _muted(context)),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             style: inlineButtonStyle(context),
             onPressed: busy ? null : onUpdateNow,
@@ -324,7 +324,7 @@ class BlocklistSourcesSection extends StatelessWidget {
           Text(source.attribution, style: _muted(context)),
           if (source.homepage.startsWith('https://'))
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 style: inlineButtonStyle(context),
                 onPressed: () =>
