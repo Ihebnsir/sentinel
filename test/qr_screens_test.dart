@@ -92,6 +92,27 @@ void main() {
       expect(calls, isEmpty);
     });
 
+    double y(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text).first).dy;
+
+    testWidgets('lien : verdict et bouton avant le contenu brut', (
+      tester,
+    ) async {
+      await showResult(tester, 'http://192.168.4.1/login');
+      final raw = y(tester, fr.qrRawContent);
+      expect(y(tester, fr.verdictDangerous), lessThan(raw));
+      expect(y(tester, fr.qrActionOpenAnyway), lessThan(raw));
+    });
+
+    testWidgets('Wi-Fi : niveau avant le contenu brut et les détails', (
+      tester,
+    ) async {
+      await showResult(tester, 'WIFI:T:nopass;S:Gare centrale;;');
+      final raw = y(tester, fr.qrRawContent);
+      expect(y(tester, fr.wifiLevelDanger), lessThan(raw));
+      expect(raw, lessThan(y(tester, 'Gare centrale')));
+    });
+
     testWidgets('suspect : « Ouvrir quand même » possible', (tester) async {
       await showResult(tester, 'http://www.exemple.tn');
       expect(find.text(fr.verdictSuspect), findsOneWidget);
@@ -234,7 +255,9 @@ void main() {
       tester.view.physicalSize = const Size(1080, 4000);
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        testApp(home: Scaffold(body: LinksScreen(checkDomain: lists))),
+        testApp(
+          home: Scaffold(body: LinksScreen(checkDomain: lists)),
+        ),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text(fr.qrScanButton));

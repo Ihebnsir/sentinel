@@ -155,12 +155,7 @@ class _QrResultScreenState extends State<QrResultScreen> {
               qrKindLabel(l, _content),
               style: TextStyle(fontSize: AppText.corps, color: muted),
             ),
-            const SizedBox(height: AppSpace.xl),
-            Text(l.qrRawContent, style: TextStyle(fontSize: AppText.detail, color: muted)),
-            const SizedBox(height: AppSpace.sm),
-            _RawContent(raw: widget.raw),
-            const SizedBox(height: AppSpace.md),
-            for (final detail in qrDetails(l, _content)) _InfoRow(detail: detail),
+            // Verdict d'abord (comme l'onglet Liens), détails ensuite.
             if (assessment == null && !_failed)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpace.xl),
@@ -175,6 +170,13 @@ class _QrResultScreenState extends State<QrResultScreen> {
                 ),
               ),
             if (assessment != null) ..._result(l, assessment),
+            // Détails techniques : contenu brut et champs lus.
+            const SizedBox(height: AppSpace.section),
+            Text(l.qrRawContent, style: TextStyle(fontSize: AppText.detail, color: muted)),
+            const SizedBox(height: AppSpace.sm),
+            _RawContent(raw: widget.raw),
+            const SizedBox(height: AppSpace.md),
+            for (final detail in qrDetails(l, _content)) _InfoRow(detail: detail),
             if (widget.fromCamera) ...[
               const SizedBox(height: AppSpace.xl),
               // Conseil discret, différent à chaque scan.
@@ -587,7 +589,6 @@ class _WifiBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const AppDivider(),
         const SizedBox(height: AppSpace.xl),
         VerdictHeader(
           level: wifiStatus(report.level),
